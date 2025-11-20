@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create New Task</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Create New Task</h1>
+    
+    <div class="glass-card">
+      <form action="/create" method="POST" class="form">
+        <div class="form-group">
+          <label for="task">Task Description</label>
+          <input type="text" id="task" name="task" placeholder="Enter your task..." required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Add Task</button>
+          <a href="/" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

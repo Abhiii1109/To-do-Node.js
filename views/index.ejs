@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks - To-Do List</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>✨ My Tasks</h1>
+    
+    <div class="glass-card">
+      <a href="/create" class="btn btn-primary">+ Add New Task</a>
+
+      <div class="todo-list">
+        <% if (todos.length === 0) { %>
+          <p class="empty">🎯 No tasks yet. Start by adding your first task!</p>
+        <% } else { %>
+          <% todos.forEach(todo => { %>
+            <div class="todo-item <%= todo.completed ? 'completed' : '' %>">
+              <div class="todo-content">
+                <form action="/toggle/<%= todo.id %>" method="POST" style="display: inline;">
+                  <input type="checkbox" <%= todo.completed ? 'checked' : '' %> onChange="this.form.submit()">
+                </form>
+                <span class="task"><%= todo.task %></span>
+              </div>
+              <div class="todo-actions">
+                <a href="/edit/<%= todo.id %>" class="btn btn-edit">Edit</a>
+                <form action="/delete/<%= todo.id %>" method="POST" style="display: inline;">
+                  <button type="submit" class="btn btn-delete">Delete</button>
+                </form>
+              </div>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+  
